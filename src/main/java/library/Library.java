@@ -140,4 +140,16 @@ public class Library {
         }
         return false;
     }
+
+    public boolean updateBook(int id, Book newData) {
+        Book book = findBookById(id);
+        if (book != null) {
+            books.remove(book);
+            books.add(newData);
+            operationLog.addEntry(OperationLog.OperationType.ADD_BOOK,
+                    "Обновлена книга с ID: " + id);
+            return true;
+        }
+        return false;
+    }
 }
